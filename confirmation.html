@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b18">
+  <title>You're on the list — MusicBlast 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body{min-height:100vh;background:var(--ink);color:white;display:grid;place-items:center;padding:25px}.confirmation{position:relative;overflow:hidden;width:min(680px,100%);padding:clamp(32px,8vw,76px);border:1px solid #ffffff30;background:linear-gradient(135deg,#301749,#171020 70%)}.confirmation:after{content:'✳';position:absolute;right:-22px;top:-75px;color:#ddf45a19;font:270px var(--display)}.confirmation .brand{position:relative;z-index:1}.confirm-kicker{position:relative;z-index:1;margin:71px 0 18px;color:var(--lime);font:10px var(--mono);letter-spacing:.13em}.confirmation h1{position:relative;z-index:1;margin:0 0 22px;font-size:clamp(54px,11vw,94px);line-height:.89}.confirmation h1 em{font-style:normal;color:var(--lime)}.confirmation>p:not(.confirm-kicker){position:relative;z-index:1;color:#d6ccdf;font-size:15px;line-height:1.7;max-width:460px}.ticket-summary{position:relative;z-index:1;margin:33px 0 31px;padding:19px 0;border-top:1px solid #ffffff36;border-bottom:1px solid #ffffff36;display:grid;grid-template-columns:1fr 1fr;gap:20px}.ticket-summary small{display:block;color:#aaa0b1;font:8px var(--mono);letter-spacing:.1em;margin-bottom:8px}.ticket-summary span{font-size:14px;overflow-wrap:anywhere}.confirmation .button{position:relative;z-index:1}.confirm-foot{position:relative;z-index:1;margin-top:48px;color:#a99eaf;font:8px var(--mono);letter-spacing:.1em}
+  </style>
+</head>
+<body>
+  <main class="confirmation">
+    <a class="brand" href="index.html"><span class="brand-mark">M<span>✳</span></span> MUSICBLAST</a>
+    <p class="confirm-kicker">✳ &nbsp; YOU'RE ON THE LIST</p>
+    <h1>SEE YOU<br><em>IN THE CROWD.</em></h1>
+    <p id="confirmation-copy">Your MusicBlast registration is saved. Get ready for three days of music by the sea.</p>
+    <div class="ticket-summary"><div><small>REGISTERED AS</small><span id="confirm-name">Festival friend</span></div><div><small>YOUR PASS</small><span id="confirm-ticket">MusicBlast pass</span></div></div>
+    <a class="button button-lime" href="index.html">BACK TO THE FESTIVAL <span>↗</span></a>
+    <p class="confirm-foot">GOA, INDIA · OCT 16—18, 2027</p>
+  </main>
+  <script>
+    const passNames = { day: 'One day — ₹2,499', weekend: 'Weekend — ₹5,999', vip: 'All-access VIP — ₹11,999' };
+    try {
+      const registration = JSON.parse(sessionStorage.getItem('musicblastRegistration') || 'null');
+      if (registration) {
+        document.querySelector('#confirm-name').textContent = registration.name;
+        document.querySelector('#confirm-ticket').textContent = passNames[registration.ticket] || 'MusicBlast pass';
+        document.querySelector('#confirmation-copy').textContent = `You're registered, ${registration.name.split(/\s+/)[0]}! Your place at MusicBlast 2027 is saved on this device.`;
+      }
+    } catch { /* The page still works if storage is unavailable. */ }
+  </script>
+</body>
+</html>
