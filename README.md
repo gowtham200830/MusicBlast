@@ -5,9 +5,9 @@
 MusicBlast is a music festival website developed by our team of three members.
 
 ## Team Members
+- Akash
 - Gowtham
-- Team Member 2
-- Team Member 3
+- Kanishik
 
 ## Project Status
 Development in progress.
